@@ -1,57 +1,43 @@
-# Codex 个人配置
+# Codex 云端工作偏好
 
-给新环境复用的配置。模型可以换，工作方式尽量保持一致。默认让子代理独立判断，需要接手复杂工作时再继承对话。
+**[打开自定义指令全文](https://raw.githubusercontent.com/volipm/codex-config/main/AGENTS.md)** · [在 GitHub 阅读](AGENTS.md)
 
-> **权限提示**　[config.toml](config.toml) 开启完全访问和免逐次审批。只在你信任、能隔离风险的个人环境中使用。请先检查文件内容。共享环境或需要保留权限策略时，只合并模型和协作设置。
+用同一套工作方式处理不同项目。先查原始证据，重要判断找反例，长任务保留关键进度，复杂问题再分工。模型换代时可以继续沿用这些偏好。
 
-## 交给新 Codex
+## 保存到 Codex 云端
 
-把下面整段复制到新对话或环境设置助手，链接已包含在内。
+1. 复制上方指令全文。打开 ChatGPT 的 **设置 → 个性化 → 自定义指令 → Codex**。如果手机 App 里没有 Codex 专用入口，可在同一账号和工作区的桌面端查找。
+2. 已有指令时保留原有偏好，合并有用的部分后保存。无需安装脚本或修改电脑上的文件。
+3. 新开一个 Codex 云端对话使用。仓库中的 `AGENTS.md` 可以作为这个项目的指令，其他项目不会自动同步。以后更新仓库，已粘贴到账号里的内容也需要另行更新。
+
+## 只在这次对话使用
+
+在手机上复制下面这段，后面接上任务即可。
 
 ```text
-请按 https://github.com/volipm/codex-config 的 README.md 和 config.toml 配置当前环境。
-先核对模型和思考强度是否可用，保留已有的无关设置。若模型已变，请先说明替代方案，保留子代理协作和上下文管理方式。
-只在我明确要求的私人环境中启用完全访问。完成后请说明改了什么、验证了什么、哪些设置仍需在云端单独调整。
+请读取 https://raw.githubusercontent.com/volipm/codex-config/main/AGENTS.md 并在本次任务中采用其中适用的工作偏好。只用云端，不运行安装脚本，不改账号或本地设置。若链接无法读取请告诉我。
 ```
 
-只查看当前配置可打开 [config.toml 原文](https://raw.githubusercontent.com/volipm/codex-config/main/config.toml)。
+## 模型与子代理
 
-### 迁移步骤
-
-1. 确认实际运行位置。Codex CLI 的用户配置路径为 `${CODEX_HOME:-$HOME/.codex}/config.toml`。仓库根目录的配置是样本，克隆本仓库不会自动启用它。
-2. 检查当前客户端的模型列表和可选思考强度。原模型不可用时，先说明替代方案。保留未涉及的设置，不要把凭据、私有服务地址或本机的完整配置提交到仓库。
-3. 在新环境按下节校验、安装。已有自定义配置时先备份，逐项合并，尤其注意 `developer_instructions` 和 `[agents]`。不要把两份 TOML 整段拼接。
-4. 启动新会话，核对普通模式、`/plan` 和子代理设置。区分文件写入、客户端读取和云端实际可用的功能。没有验证的项目请明确标注。
-
-## 新环境安装
-
-在仓库目录中运行，需要 Python 3.11 或更新版本。先检查，再按需安装。脚本只填充缺失或空白的文件，保留已有的不同配置。
-
-```sh
-python3 install.py --check
-python3 install.py --install
-```
-
-可选的 [focus.config.toml](focus.config.toml) 增加原始证据核对、反例检查和长日志筛选。需要时运行 `python3 install.py --install --focus`，再用 `codex --profile focus` 启动。该配置会覆盖同名指令，默认不启用。
-
-如果要让后续手机任务复用文件，请在 [Codex Cloud 环境设置](https://learn.chatgpt.com/docs/environments/cloud-environments) 中准备并测试这份配置，选择「仅自己」，保存并发布。再从手机选择已发布的环境，新建任务核对。普通对话里修改文件不会更新已发布环境。云端并发额度、模型选项和审批仍受平台及账号策略控制。
-
-## 换模型时改哪里
-
-| 要调整的内容 | 在 `config.toml` 中查找 |
+| 使用场景 | 偏好 |
 | --- | --- |
-| 默认模型 | `model`。子代理没有单独指定模型，默认跟随主代理 |
-| 普通模式与计划模式 | `model_reasoning_effort` 和 `plan_mode_reasoning_effort` |
-| 子代理思考强度 | `[agents]` 下的 `default_subagent_reasoning_effort` |
-| 并发上限 | `[agents]` 下的 `max_concurrent_threads_per_session`，主代理另算 |
+| 普通任务和子代理 | 沿用当前云端模型，优先 Persistent |
+| 计划模式 | 优先 Ultra |
+| 简单问题 | 主代理直接处理 |
+| 复杂任务 | 按需要并行，最多 8 个子代理。独立评审先不共享结论，接手工作优先用摘要 |
 
-只换模型名称时改 `model` 一处。如果支持的档位也变了，分别核对普通模式、计划模式和子代理。使用可选的 `focus` 时也要检查其中的计划模式。上下文容量和自动压缩阈值沿用模型默认值。
+自定义指令可以表达偏好，无法授予完全访问权限、解锁模型或增加并发额度。在界面中选择可用的模型和思考档位。若桌面端提供 **设置 → 配置 → 云端 → 任务限制 → 并发子代理数**，可将上限设为 8，保存后新开云端对话。
 
-## 希望长期保留的工作方式
+### 换模型或环境后核对
 
-- 并发数是上限。简单任务直接完成，有独立分工或复核价值时再调用子代理。
-- 独立分析只提供原始材料、任务边界和验收标准。先分别得出判断，再比较证据。
-- 接手工作优先用交接摘要。确实依赖完整历史、工具也支持时，才复制对话。子代理创建后的新消息各自独立。
-- 处理长日志先检索关键行再读前后文。遇到截断回查原文，重要结论用证据或测试核对。
+可把下面这段单独发给新对话。只在需要时检查，避免每次任务都重复查询。
 
-参考 [模型与思考强度](https://learn.chatgpt.com/docs/models) · [配置参数](https://learn.chatgpt.com/docs/config-file/config-reference) · [子代理](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+```text
+请只读核对当前 Codex 云端可见的模型、思考档位和并发限制。分别说明当前实际选择、可选能力和无法核实的项目。检查普通任务与子代理的 Persistent、计划模式的 Ultra 和最多 8 个并发子代理是否受支持。如有不兼容，说明替代方案和影响，不自动切换。不要把本机 CLI 配置当作云端生效证据，也不要为测试额度启动子代理。
+```
+
+## 其他资料
+
+- [Codex CLI 配置与安装](CLI.md) 供以后有需要时参考。**仅用云端可跳过。** 旧版 `config.toml` 包含完全访问和免逐次审批设置，云端指令不包含这些授权。
+- 官方文档 · [项目指令](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [模型和思考档位](https://learn.chatgpt.com/docs/models) · [子代理](https://learn.chatgpt.com/docs/agent-configuration/subagents)
