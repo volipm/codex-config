@@ -1,0 +1,22 @@
+# 此机的 Codex 默认设置。完全访问允许直接执行命令、修改文件和联网。
+sandbox_mode = "danger-full-access"
+approval_policy = "never"
+
+# 当前云端模型列表中支持 persistent 的模型。
+model = "gpt-6.3-astra"
+model_reasoning_effort = "persistent"
+plan_mode_reasoning_effort = "ultra"
+
+# 上下文窗口和自动压缩阈值沿用所选模型的默认值。
+developer_instructions = """
+创建子代理时，默认沿用主代理的模型、思考强度、权限和上下文窗口设置。
+用户明确指定是否继承对话时，按用户要求处理。否则，按以下规则选择。
+默认让子代理从新对话开始。工具支持时，设 fork_context=false。提供原始需求、必要材料、约束和验收标准。
+讨论方案、独立分析或审查时，先让各方独立判断，避免提前透露其他代理的结论。收集结果后再按需讨论和交叉验证。
+接手已有工作或继续调试时，优先提供简短的交接摘要。只有确实需要完整对话且工具支持时，才设 fork_context=true。
+"""
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8
+default_subagent_reasoning_effort = "persistent"

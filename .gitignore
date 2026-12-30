@@ -1,0 +1,13 @@
+# 本机凭据、缓存和备份
+.codex/
+.codex-validate-*/
+.env
+.env.*
+auth.json
+*.bak
+*.local.toml
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.DS_Store
